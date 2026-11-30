@@ -24,7 +24,7 @@ SignalHub="*uid://c0v72wuq8amdr"
 [display]
 
 window/size/viewport_width=1080
-window/size/viewport_height=2320
+window/size/viewport_height=2340
 window/size/window_width_override=360
 window/size/window_height_override=730
 window/stretch/mode="canvas_items"

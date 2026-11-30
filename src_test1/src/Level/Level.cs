@@ -1,5 +1,11 @@
 public partial class Level : Node2D
 {
+    private const int GRID_COLUMNS = 21;
+    private const int GRID_ROWS = 65;
+    private const int CELL_WIDTH = 50;
+    private const int CELL_HEIGHT = 30;
+    private static readonly Vector2 GridOrigin = new Vector2(15, 100);
+
     protected Bilge b;
     private Sprite2D TurretSprite;
     private PackedScene ballScene;
@@ -55,12 +61,24 @@ public partial class Level : Node2D
 
     private void SpawnBox(BoxRequest b)
     {
+        if (b.GridX < 0 || b.GridX >= GRID_COLUMNS || b.GridY < 0 || b.GridY >= GRID_ROWS) {
+            GD.PushWarning($"Box grid position ({b.GridX}, {b.GridY}) is outside the grid.");
+            return;
+        }
+
         var boxInstance = boxScene.Instantiate<Box>();
         AddChild(boxInstance);
-        int xloc = 100 + Random.Shared.Next(400);
-        boxInstance.GlobalPosition = new Vector2(xloc, 200);
+        int xPos = GD.RandRange(0, GRID_COLUMNS);
+        boxInstance.Position = CellCentre(xPos, 0);
         ctrl.BoxCreated();
 
+    }
+
+    private static Vector2 CellCentre(int column, int row)
+    {
+        return GridOrigin + new Vector2(
+            (column + 0.5f) * CELL_WIDTH,
+            (row + 0.5f) * CELL_HEIGHT);
     }
 
     private void FireBall(Vector2 mousePosition)
@@ -85,13 +103,14 @@ public partial class Level : Node2D
         foreach (var b in GetChildren())
         {
             if (b is Box box)
-                box.GlobalPosition += new Vector2(0, 100); // move down one step
+                box.Position += new Vector2(0, CELL_HEIGHT); // move down one step
         }
-        var br = ctrl.BoxesRequired();
-        GD.Print("Boxes required: " + ctrl.BoxCount);
-        foreach (var b in br) {
-            SpawnBox(b);
-        }
+        //var br = ctrl.BoxesRequired();
+        //GD.Print("Boxes required: " + ctrl.BoxCount);
+        //foreach (var b in br) {
+        //SpawnBox(b);
+        //}
+        SpawnBox(new BoxRequest());
         isBallOnScreen = false;
     }
 }

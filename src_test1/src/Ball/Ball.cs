@@ -1,8 +1,6 @@
 public partial class Ball : CharacterBody2D {
     protected Bilge b;
     protected Controller ctrl;
-
-    private const float Speed = 300.0f;
     private const float VelocityMultiplier = 1.3f;
     [Export] private Sprite2D BallSprite;
     [Export] private Timer SpeedUpTimer;
@@ -33,10 +31,11 @@ public partial class Ball : CharacterBody2D {
         if (hitWhat is Node n)
         {
             b.Info.Log($"Collision with {n.Name}");
+            GD.Print($"Collision with {n.Name}");
             if (n.Name == "baseline")
             {
                 this.QueueFree();
-                GD.Print("Ball hit the baseline");
+                //GD.Print("Ball hit the baseline");
                 SignalHub.EmitBallExit();
             }
             if (n.Name == "Box")

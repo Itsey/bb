@@ -1,7 +1,7 @@
 public partial class Controller : Node {
     protected Bilge b;
     public DynamicTrace dt = new DynamicTrace();
-    public float Speed { get; set; } = 300.0f;
+    public float Speed { get; set; } = 500.0f;
 
     // Called when the node enters the scene tree for the first time.
     public override void _Ready() {
