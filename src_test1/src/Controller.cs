@@ -2,6 +2,8 @@ public partial class Controller : Node {
     protected Bilge b;
     public DynamicTrace dt = new DynamicTrace();
     public float Speed { get; set; } = 500.0f;
+    public int totalLevelBoxes = 0;
+
 
     // Called when the node enters the scene tree for the first time.
     public override void _Ready() {
@@ -14,12 +16,31 @@ public partial class Controller : Node {
 
 
     public int BoxCount { get; set; } = 0;
-    internal BoxRequest[] BoxesRequired() {
+    internal BoxRequest[] BoxesRequired(int gridColumns) {
 
-        if (BoxCount > 0) {
-            return [];
+        //if (BoxCount > 0) {
+        //    return [];
+        //}
+        int boxesToCreateCount = Math.Min(BoxesToCreateCount(), gridColumns);
+        var columns = new int[gridColumns];
+        for (int i = 0; i < columns.Length; i++) {
+            columns[i] = i;
         }
-        return [new BoxRequest() { GridX = 2, GridY = 3 }];
+
+        var boxRequests = new BoxRequest[boxesToCreateCount];
+        for (int i = 0; i < boxesToCreateCount; i++) {
+            // Columns before i are already used; choose from the remaining columns.
+            int selectedColumnIndex = GD.RandRange(i, gridColumns - 1);
+
+            // Swap the chosen column into position i, keeping each column unique.
+            int temporary = columns[i];
+            columns[i] = columns[selectedColumnIndex];
+            columns[selectedColumnIndex] = temporary;
+            boxRequests[i] = new BoxRequest() { GridX = columns[i], GridY = 0 };
+        }
+        return boxRequests;
+
+        //return [new BoxRequest() { GridX = 2, GridY = 3 }];
     }
 
     internal void BoxCreated() {
@@ -30,5 +51,16 @@ public partial class Controller : Node {
     internal void BoxDestroyed() {
         b.Verbose.Log("Box Destroyed");
         BoxCount--;
+    }
+
+    private int BoxesToCreateCount()
+    {
+        int boxesSoFar = totalLevelBoxes;
+        return boxesSoFar switch {
+            0 => 1,
+            1 => 1,
+            < 15 => GD.RandRange(1, 5),
+            _ => GD.RandRange(1, 10),
+        };
     }
 }

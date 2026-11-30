@@ -155,7 +155,7 @@ Boxes arrive in the grid area in the top 40 rows.  The bottom 25 rows are the ar
 
 #### C.3
 
-* Having all balls out of play makes another block / row of blocks appear
+* Having all balls out of play makes another block / row of blocks appear✅
 * Block can only appear in a configurable top portion of the screen
 
 #### C.4

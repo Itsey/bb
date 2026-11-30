@@ -31,16 +31,13 @@ public partial class Ball : CharacterBody2D {
         if (hitWhat is Node n)
         {
             b.Info.Log($"Collision with {n.Name}");
-            GD.Print($"Collision with {n.Name}");
             if (n.Name == "baseline")
             {
                 this.QueueFree();
-                //GD.Print("Ball hit the baseline");
                 SignalHub.EmitBallExit();
             }
-            if (n.Name == "Box")
+            if (n is Box box)
             {
-                var box = n as Box;
                 box.Hit(1);
                 ctrl.BoxDestroyed();  // todo wrong loc
             }

@@ -25,7 +25,9 @@ public partial class Level : Node2D
 
         TurretSprite = PlayerArea.Turret;
         SignalHub.Instance.OnBallExit += OnBallExit;
-        SpawnBox(new BoxRequest());
+        foreach (var request in ctrl.BoxesRequired(GRID_COLUMNS)) {
+            SpawnBox(request);
+        }
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -61,17 +63,16 @@ public partial class Level : Node2D
 
     private void SpawnBox(BoxRequest b)
     {
-        if (b.GridX < 0 || b.GridX >= GRID_COLUMNS || b.GridY < 0 || b.GridY >= GRID_ROWS) {
+        if (!b.IsWithinGrid(GRID_COLUMNS, GRID_ROWS)) {
             GD.PushWarning($"Box grid position ({b.GridX}, {b.GridY}) is outside the grid.");
             return;
         }
 
         var boxInstance = boxScene.Instantiate<Box>();
         AddChild(boxInstance);
-        int xPos = GD.RandRange(0, GRID_COLUMNS);
-        boxInstance.Position = CellCentre(xPos, 0);
+        boxInstance.Position = CellCentre(b.GridX, b.GridY);
         ctrl.BoxCreated();
-
+        ctrl.totalLevelBoxes++;
     }
 
     private static Vector2 CellCentre(int column, int row)
@@ -105,12 +106,12 @@ public partial class Level : Node2D
             if (b is Box box)
                 box.Position += new Vector2(0, CELL_HEIGHT); // move down one step
         }
-        //var br = ctrl.BoxesRequired();
-        //GD.Print("Boxes required: " + ctrl.BoxCount);
-        //foreach (var b in br) {
-        //SpawnBox(b);
-        //}
-        SpawnBox(new BoxRequest());
+        var br = ctrl.BoxesRequired(GRID_COLUMNS);
+        GD.Print("Boxes required: " + ctrl.BoxCount);
+        foreach (var b in br) {
+        SpawnBox(b);
+        }
+       // SpawnBox(new BoxRequest());
         isBallOnScreen = false;
     }
 }
