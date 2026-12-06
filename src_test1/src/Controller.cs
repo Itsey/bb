@@ -1,3 +1,5 @@
+using BaB;
+
 public partial class Controller : Node {
     protected Bilge b;
     public DynamicTrace dt = new DynamicTrace();
@@ -53,8 +55,7 @@ public partial class Controller : Node {
         BoxCount--;
     }
 
-    private int BoxesToCreateCount()
-    {
+    private int BoxesToCreateCount() {
         int boxesSoFar = totalLevelBoxes;
         return boxesSoFar switch {
             0 => 1,
@@ -62,5 +63,16 @@ public partial class Controller : Node {
             < 15 => GD.RandRange(1, 5),
             _ => GD.RandRange(1, 10),
         };
+    }
+
+    internal string GetSpritePath(BbSprites boxGrid) {
+        string theme = "t-plain";
+        string item = "";
+
+        switch (boxGrid) {
+            case BbSprites.BoxGrid: item = "ga-1000x1500.png"; break;
+            default: throw new NotImplementedException();
+        }
+        return $"res://Assets/{theme}/{item}";
     }
 }

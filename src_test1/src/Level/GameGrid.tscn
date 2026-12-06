@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dq20yu6435rq7"]
+
+[ext_resource type="Script" uid="uid://ke8rg7460qf1" path="res://Level/BoxGrid.cs" id="1_guek8"]
+
+[node name="GameGrid" type="Node2D" unique_id=759987083]
+
+[node name="BoxGrid" type="Sprite2D" parent="." unique_id=1151606293]
+script = ExtResource("1_guek8")

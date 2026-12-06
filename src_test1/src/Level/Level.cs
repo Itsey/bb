@@ -1,5 +1,4 @@
-public partial class Level : Node2D
-{
+public partial class Level : Node2D {
     private const int GRID_COLUMNS = 21;
     private const int GRID_ROWS = 65;
     private const int CELL_WIDTH = 50;
@@ -16,8 +15,7 @@ public partial class Level : Node2D
     private bool isBallOnScreen;
     [Export] private Player PlayerArea;
 
-    public override void _Ready()
-    {
+    public override void _Ready() {
         ballScene = ResourceLoader.Load<PackedScene>("res://Ball/Ball.tscn");
         boxScene = ResourceLoader.Load<PackedScene>("res://Boxes/Box.tscn");
         ctrl = GetNode<Controller>("/root/Controller");
@@ -30,8 +28,7 @@ public partial class Level : Node2D
         }
     }
 
-    public override void _UnhandledInput(InputEvent @event)
-    {
+    public override void _UnhandledInput(InputEvent @event) {
         base._UnhandledInput(@event);
 
         if (@event.IsActionPressed("ui_launchBall") && !isBallOnScreen) {
@@ -39,8 +36,7 @@ public partial class Level : Node2D
             FireBall(Vector2.Zero);
         }
     }
-    public override void _Process(double delta)
-    {
+    public override void _Process(double delta) {
 
         if (Input.IsActionPressed("ui_aimBall")) {
             b.Verbose.Log("Aiming");
@@ -61,8 +57,7 @@ public partial class Level : Node2D
         }
     }
 
-    private void SpawnBox(BoxRequest b)
-    {
+    private void SpawnBox(BoxRequest b) {
         if (!b.IsWithinGrid(GRID_COLUMNS, GRID_ROWS)) {
             GD.PushWarning($"Box grid position ({b.GridX}, {b.GridY}) is outside the grid.");
             return;
@@ -75,15 +70,13 @@ public partial class Level : Node2D
         ctrl.totalLevelBoxes++;
     }
 
-    private static Vector2 CellCentre(int column, int row)
-    {
+    private static Vector2 CellCentre(int column, int row) {
         return GridOrigin + new Vector2(
             (column + 0.5f) * CELL_WIDTH,
             (row + 0.5f) * CELL_HEIGHT);
     }
 
-    private void FireBall(Vector2 mousePosition)
-    {
+    private void FireBall(Vector2 mousePosition) {
         if (mousePosition == Vector2.Zero) {
             mousePosition = Vector2.Up.Rotated(TurretSprite.GlobalRotation);
         }
@@ -99,19 +92,17 @@ public partial class Level : Node2D
         ballInstance.Velocity = mousePosition;
         isBallOnScreen = true;
     }
-    private void OnBallExit()
-    {
-        foreach (var b in GetChildren())
-        {
+    private void OnBallExit() {
+        foreach (var b in GetChildren()) {
             if (b is Box box)
                 box.Position += new Vector2(0, CELL_HEIGHT); // move down one step
         }
         var br = ctrl.BoxesRequired(GRID_COLUMNS);
         GD.Print("Boxes required: " + ctrl.BoxCount);
         foreach (var b in br) {
-        SpawnBox(b);
+            SpawnBox(b);
         }
-       // SpawnBox(new BoxRequest());
+        // SpawnBox(new BoxRequest());
         isBallOnScreen = false;
     }
 }

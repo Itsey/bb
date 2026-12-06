@@ -80,6 +80,11 @@ Boxes arrive in the grid area in the top 40 rows.  The bottom 25 rows are the ar
 
                          TOTAL HEIGHT
                             2340 px
+                            
+Currrent: LW 15px,RW 15px, TP 100px, BP 290px, GA: 1050x1950  TO:1080x2340 
+SZ1 : LW 35px, RW 35px, TP 440px, BP 400px, GA 1000x1500, BRK 100x60
+
+                            
 
 
 ```
